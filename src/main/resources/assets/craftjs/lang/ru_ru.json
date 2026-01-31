@@ -1,0 +1,11 @@
+{
+  "itemGroup.craftjs": "CraftJS",
+  "block.craftjs.craftjs_workbench": "Верстак CraftJS",
+  "container.craftjs.workbench": "Верстак CraftJS",
+  "button.craftjs.shaped": "Shaped",
+  "button.craftjs.shapeless": "Shapeless",
+  "button.craftjs.copy": "Копировать",
+  "button.craftjs.copied": "Скопировано!",
+  "tooltip.craftjs.tag_mode": "Режим тега (Shift+Клик для переключения)",
+  "tooltip.craftjs.shift_click": "Shift+Клик для переключения режима тега"
+}

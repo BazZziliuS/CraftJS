@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "craftjs:block/craftjs_workbench_front",
+    "north": "craftjs:block/craftjs_workbench_front",
+    "south": "craftjs:block/craftjs_workbench_side",
+    "east": "craftjs:block/craftjs_workbench_side",
+    "west": "craftjs:block/craftjs_workbench_side",
+    "up": "craftjs:block/craftjs_workbench_top",
+    "down": "minecraft:block/oak_planks"
+  }
+}

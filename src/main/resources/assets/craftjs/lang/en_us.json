@@ -1,0 +1,11 @@
+{
+  "itemGroup.craftjs": "CraftJS",
+  "block.craftjs.craftjs_workbench": "CraftJS Workbench",
+  "container.craftjs.workbench": "CraftJS Workbench",
+  "button.craftjs.shaped": "Shaped",
+  "button.craftjs.shapeless": "Shapeless",
+  "button.craftjs.copy": "Copy Recipe",
+  "button.craftjs.copied": "Copied!",
+  "tooltip.craftjs.tag_mode": "Tag Mode (Shift+Click to toggle)",
+  "tooltip.craftjs.shift_click": "Shift+Click to toggle tag mode"
+}

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "craftjs:block/craftjs_workbench" },
+    "facing=south": { "model": "craftjs:block/craftjs_workbench", "y": 180 },
+    "facing=west": { "model": "craftjs:block/craftjs_workbench", "y": 270 },
+    "facing=east": { "model": "craftjs:block/craftjs_workbench", "y": 90 }
+  }
+}
