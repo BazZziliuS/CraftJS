@@ -14,7 +14,7 @@ public class ShapelessRecipeExporter extends KubeJSExporter {
     }
 
     @Override
-    public ExportResult export(ItemStack[] craftingGrid, boolean[] tagModes, ItemStack result) {
+    public ExportResult export(ItemStack[] craftingGrid, boolean[] tagModes, ItemStack result, String recipeId) {
         if (result.isEmpty()) {
             return ExportResult.error("Result slot is empty");
         }
@@ -53,8 +53,14 @@ public class ShapelessRecipeExporter extends KubeJSExporter {
         code.append("    event.shapeless(\n");
         code.append("        ").append(resultStr).append(",\n");
         code.append("        ").append(ingredientsBuilder).append("\n");
-        code.append("    )\n");
-        code.append("})");
+        code.append("    )");
+
+        // Add .id() if override mode is enabled
+        if (recipeId != null && !recipeId.isEmpty()) {
+            code.append(".id('").append(recipeId).append("')");
+        }
+
+        code.append("\n})");
 
         return ExportResult.success(code.toString());
     }

@@ -14,7 +14,7 @@ public class ShapedRecipeExporter extends KubeJSExporter {
     }
 
     @Override
-    public ExportResult export(ItemStack[] craftingGrid, boolean[] tagModes, ItemStack result) {
+    public ExportResult export(ItemStack[] craftingGrid, boolean[] tagModes, ItemStack result, String recipeId) {
         if (result.isEmpty()) {
             return ExportResult.error("Result slot is empty");
         }
@@ -106,8 +106,14 @@ public class ShapedRecipeExporter extends KubeJSExporter {
         code.append("        ").append(resultStr).append(",\n");
         code.append("        ").append(patternBuilder).append(",\n");
         code.append("        ").append(keyBuilder).append("\n");
-        code.append("    )\n");
-        code.append("})");
+        code.append("    )");
+
+        // Add .id() if override mode is enabled
+        if (recipeId != null && !recipeId.isEmpty()) {
+            code.append(".id('").append(recipeId).append("')");
+        }
+
+        code.append("\n})");
 
         return ExportResult.success(code.toString());
     }

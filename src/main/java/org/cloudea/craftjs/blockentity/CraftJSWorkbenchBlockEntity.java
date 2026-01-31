@@ -31,6 +31,7 @@ public class CraftJSWorkbenchBlockEntity extends BlockEntity implements MenuProv
     private final NonNullList<ItemStack> resultSlots = NonNullList.withSize(RESULT_SLOTS, ItemStack.EMPTY);
     private final boolean[] tagMode = new boolean[CRAFTING_SLOTS];
     private boolean shapedMode = true;
+    private boolean overrideMode = false;
 
     public CraftJSWorkbenchBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CRAFTJS_WORKBENCH.get(), pos, state);
@@ -109,6 +110,20 @@ public class CraftJSWorkbenchBlockEntity extends BlockEntity implements MenuProv
         return tagMode.clone();
     }
 
+    public boolean isOverrideMode() {
+        return overrideMode;
+    }
+
+    public void setOverrideMode(boolean override) {
+        this.overrideMode = override;
+        setChanged();
+    }
+
+    public void toggleOverrideMode() {
+        this.overrideMode = !this.overrideMode;
+        setChanged();
+    }
+
     public NonNullList<ItemStack> getDroppableInventory() {
         NonNullList<ItemStack> items = NonNullList.create();
         items.addAll(craftingSlots);
@@ -134,6 +149,7 @@ public class CraftJSWorkbenchBlockEntity extends BlockEntity implements MenuProv
         }
         tag.putByteArray("TagMode", tagModeBytes);
         tag.putBoolean("ShapedMode", shapedMode);
+        tag.putBoolean("OverrideMode", overrideMode);
     }
 
     @Override
@@ -159,6 +175,8 @@ public class CraftJSWorkbenchBlockEntity extends BlockEntity implements MenuProv
         if (!tag.contains("ShapedMode")) {
             shapedMode = true;
         }
+
+        overrideMode = tag.getBoolean("OverrideMode");
     }
 
     @Nullable

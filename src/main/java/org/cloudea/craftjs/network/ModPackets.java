@@ -30,6 +30,12 @@ public class ModPackets {
                 SyncShapedModePacket.STREAM_CODEC,
                 SyncShapedModePacket::handle
         );
+
+        registrar.playToServer(
+                SyncOverrideModePacket.TYPE,
+                SyncOverrideModePacket.STREAM_CODEC,
+                SyncOverrideModePacket::handle
+        );
     }
 
     public static ResourceLocation id(String path) {

@@ -6,6 +6,8 @@
   "button.craftjs.shapeless": "Shapeless",
   "button.craftjs.copy": "Копировать",
   "button.craftjs.copied": "Скопировано!",
-  "tooltip.craftjs.tag_mode": "Режим тега (Shift+Клик для переключения)",
+  "button.craftjs.override_on": "Замена",
+  "button.craftjs.override_off": "Новый",
+  "tooltip.craftjs.tag_mode": "Режим тега",
   "tooltip.craftjs.shift_click": "Shift+Клик для переключения режима тега"
 }

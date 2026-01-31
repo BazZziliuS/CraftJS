@@ -38,6 +38,7 @@ public class CraftJSWorkbenchMenu extends AbstractContainerMenu {
 
     private final boolean[] tagMode = new boolean[CRAFTING_SLOTS];
     private boolean shapedMode = true;
+    private boolean overrideMode = false;
 
     public CraftJSWorkbenchMenu(int containerId, Inventory playerInventory, FriendlyByteBuf extraData) {
         this(containerId, playerInventory, getBlockEntity(playerInventory, extraData));
@@ -127,6 +128,7 @@ public class CraftJSWorkbenchMenu extends AbstractContainerMenu {
             tagMode[i] = blockEntity.isTagMode(i);
         }
         shapedMode = blockEntity.isShapedMode();
+        overrideMode = blockEntity.isOverrideMode();
 
         // Crafting grid (3x3)
         for (int row = 0; row < 3; row++) {
@@ -208,6 +210,19 @@ public class CraftJSWorkbenchMenu extends AbstractContainerMenu {
 
     public ItemStack getResultItem() {
         return blockEntity.getResultItem();
+    }
+
+    public boolean isOverrideMode() {
+        return overrideMode;
+    }
+
+    public void setOverrideMode(boolean override) {
+        this.overrideMode = override;
+        blockEntity.setOverrideMode(override);
+    }
+
+    public void toggleOverrideMode() {
+        setOverrideMode(!overrideMode);
     }
 
     @Override
