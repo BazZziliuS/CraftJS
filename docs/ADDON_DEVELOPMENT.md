@@ -1,39 +1,41 @@
-# Разработка аддонов для CraftJS
+# CraftJS Addon Development
 
-Это руководство описывает, как создать аддон для CraftJS, добавляющий поддержку новых типов рецептов (например, Mekanism, Create, Thermal и др.).
+This guide describes how to create an addon for CraftJS that adds support for new recipe types (e.g., Mekanism, Create, Thermal, etc.).
 
-## Содержание
+[Русская версия](ADDON_DEVELOPMENT_RU.md)
 
-1. [Обзор API](#обзор-api)
-2. [Быстрый старт](#быстрый-старт)
-3. [Создание экспортера рецептов](#создание-экспортера-рецептов)
-4. [Создание типа верстака](#создание-типа-верстака)
-5. [Регистрация](#регистрация)
-6. [Полный пример: Mekanism Infusing](#полный-пример-mekanism-infusing)
-7. [Дополнительные слоты](#дополнительные-слоты)
+## Table of Contents
 
----
-
-## Обзор API
-
-CraftJS предоставляет API для регистрации кастомных типов верстаков с собственной логикой экспорта рецептов.
-
-### Основные интерфейсы
-
-| Интерфейс | Описание |
-|-----------|----------|
-| `IWorkbenchType` | Определяет тип верстака (размер сетки, слоты, экспортер) |
-| `IRecipeExporter` | Логика генерации KubeJS кода |
-| `CraftJSAPI` | Точка входа для регистрации |
-| `WorkbenchRegistry` | Реестр всех типов верстаков |
+1. [API Overview](#api-overview)
+2. [Quick Start](#quick-start)
+3. [Creating a Recipe Exporter](#creating-a-recipe-exporter)
+4. [Creating a Workbench Type](#creating-a-workbench-type)
+5. [Registration](#registration)
+6. [Full Example: Mekanism Infusing](#full-example-mekanism-infusing)
+7. [Extra Slots](#extra-slots)
 
 ---
 
-## Быстрый старт
+## API Overview
 
-### 1. Добавьте зависимость
+CraftJS provides an API for registering custom workbench types with their own recipe export logic.
 
-В `build.gradle`:
+### Main Interfaces
+
+| Interface | Description |
+|-----------|-------------|
+| `IWorkbenchType` | Defines workbench type (grid size, slots, exporter) |
+| `IRecipeExporter` | KubeJS code generation logic |
+| `CraftJSAPI` | Entry point for registration |
+| `WorkbenchRegistry` | Registry of all workbench types |
+
+---
+
+## Quick Start
+
+### 1. Add Dependency
+
+In `build.gradle`:
 
 ```gradle
 dependencies {
@@ -41,7 +43,7 @@ dependencies {
 }
 ```
 
-Или используйте JAR файл:
+Or use the JAR file:
 
 ```gradle
 dependencies {
@@ -49,7 +51,7 @@ dependencies {
 }
 ```
 
-### 2. Создайте экспортер
+### 2. Create an Exporter
 
 ```java
 public class MyRecipeExporter implements IRecipeExporter {
@@ -60,13 +62,13 @@ public class MyRecipeExporter implements IRecipeExporter {
 
     @Override
     public ExportResult export(ExportContext context) {
-        // Генерация кода
-        return ExportResult.success("// Ваш KubeJS код");
+        // Code generation
+        return ExportResult.success("// Your KubeJS code");
     }
 }
 ```
 
-### 3. Создайте тип верстака
+### 3. Create a Workbench Type
 
 ```java
 public class MyWorkbenchType implements IWorkbenchType {
@@ -91,7 +93,7 @@ public class MyWorkbenchType implements IWorkbenchType {
 }
 ```
 
-### 4. Зарегистрируйте
+### 4. Register
 
 ```java
 @Mod("mymod")
@@ -110,21 +112,21 @@ public class MyMod {
 
 ---
 
-## Создание экспортера рецептов
+## Creating a Recipe Exporter
 
-### Интерфейс IRecipeExporter
+### IRecipeExporter Interface
 
 ```java
 public interface IRecipeExporter {
     /**
-     * Экспортирует рецепт в KubeJS код.
-     * @param context Контекст с данными о слотах
-     * @return Результат экспорта (успех/ошибка + код)
+     * Exports the recipe to KubeJS code.
+     * @param context Context with slot data
+     * @return Export result (success/error + code)
      */
     ExportResult export(ExportContext context);
 
     /**
-     * @return Тип рецепта для KubeJS (например, "mekanism:infusing")
+     * @return Recipe type for KubeJS (e.g., "mekanism:infusing")
      */
     String getRecipeType();
 }
@@ -134,24 +136,24 @@ public interface IRecipeExporter {
 
 ```java
 public record ExportContext(
-    ItemStack[] craftingGrid,  // Предметы в сетке крафта
-    boolean[] tagModes,        // Режим тега для каждого слота (true = использовать тег)
-    ItemStack result,          // Результат
-    ItemStack[] extraSlots     // Дополнительные слоты (топливо, катализаторы и т.д.)
+    ItemStack[] craftingGrid,  // Items in crafting grid
+    boolean[] tagModes,        // Tag mode for each slot (true = use tag)
+    ItemStack result,          // Result
+    ItemStack[] extraSlots     // Extra slots (fuel, catalysts, etc.)
 ) {}
 ```
 
 ### ExportResult
 
 ```java
-// Успешный экспорт
+// Successful export
 ExportResult.success("ServerEvents.recipes(event => { ... })");
 
-// Ошибка
+// Error
 ExportResult.error("Result slot is empty");
 ```
 
-### Пример экспортера для Smelting
+### Smelting Exporter Example
 
 ```java
 public class SmeltingRecipeExporter implements IRecipeExporter {
@@ -170,7 +172,7 @@ public class SmeltingRecipeExporter implements IRecipeExporter {
             return ExportResult.error("Result slot is empty");
         }
 
-        // Найти первый непустой слот как ингредиент
+        // Find first non-empty slot as ingredient
         ItemStack input = null;
         boolean useTag = false;
         for (int i = 0; i < grid.length; i++) {
@@ -225,46 +227,46 @@ public class SmeltingRecipeExporter implements IRecipeExporter {
 
 ---
 
-## Создание типа верстака
+## Creating a Workbench Type
 
-### Интерфейс IWorkbenchType
+### IWorkbenchType Interface
 
 ```java
 public interface IWorkbenchType {
     /**
-     * @return Уникальный идентификатор типа верстака
+     * @return Unique identifier for the workbench type
      */
     ResourceLocation getId();
 
     /**
-     * @return Ширина сетки крафта (3 для стандартного верстака)
+     * @return Crafting grid width (3 for standard workbench)
      */
     int getGridWidth();
 
     /**
-     * @return Высота сетки крафта (3 для стандартного верстака)
+     * @return Crafting grid height (3 for standard workbench)
      */
     int getGridHeight();
 
     /**
-     * @return Количество слотов результата
+     * @return Number of result slots
      */
     int getResultSlots();
 
     /**
-     * @return Дополнительные слоты (по умолчанию пусто)
+     * @return Extra slots (empty by default)
      */
     default List<SlotDefinition> getExtraSlots() {
         return List.of();
     }
 
     /**
-     * @return Экспортер для генерации KubeJS кода
+     * @return Exporter for KubeJS code generation
      */
     IRecipeExporter getExporter();
 
     /**
-     * @return Отображаемое имя (по умолчанию из ID)
+     * @return Display name (from ID by default)
      */
     default String getDisplayName() {
         return getId().getPath();
@@ -274,27 +276,27 @@ public interface IWorkbenchType {
 
 ---
 
-## Регистрация
+## Registration
 
-### Через CraftJSAPI
+### Via CraftJSAPI
 
 ```java
-// В FMLCommonSetupEvent или аналогичном событии
+// In FMLCommonSetupEvent or similar event
 CraftJSAPI.registerWorkbench(new MyWorkbenchType());
 ```
 
-### Проверка регистрации
+### Check Registration
 
 ```java
-// Проверить, зарегистрирован ли тип
+// Check if type is registered
 boolean exists = CraftJSAPI.isWorkbenchRegistered(
     ResourceLocation.fromNamespaceAndPath("mymod", "my_workbench")
 );
 
-// Получить все зарегистрированные типы
+// Get all registered types
 Collection<IWorkbenchType> all = CraftJSAPI.getAllWorkbenches();
 
-// Получить конкретный тип
+// Get specific type
 IWorkbenchType type = CraftJSAPI.getWorkbench(
     ResourceLocation.fromNamespaceAndPath("mymod", "my_workbench")
 );
@@ -302,9 +304,9 @@ IWorkbenchType type = CraftJSAPI.getWorkbench(
 
 ---
 
-## Полный пример: Mekanism Infusing
+## Full Example: Mekanism Infusing
 
-Пример аддона для поддержки рецептов Mekanism Metallurgic Infuser.
+Example addon for Mekanism Metallurgic Infuser recipes.
 
 ### MekanismInfusingExporter.java
 
@@ -333,7 +335,7 @@ public class MekanismInfusingExporter implements IRecipeExporter {
             return ExportResult.error("Result slot is empty");
         }
 
-        // Слот 0 - основной ингредиент
+        // Slot 0 - main ingredient
         ItemStack input = null;
         for (ItemStack stack : grid) {
             if (!stack.isEmpty()) {
@@ -346,12 +348,12 @@ public class MekanismInfusingExporter implements IRecipeExporter {
             return ExportResult.error("No input ingredient");
         }
 
-        // Дополнительный слот 0 - тип инфузии (redstone, carbon, etc.)
-        String infuseType = "mekanism:redstone"; // По умолчанию
+        // Extra slot 0 - infuse type (redstone, carbon, etc.)
+        String infuseType = "mekanism:redstone"; // Default
         int infuseAmount = 10;
 
         if (extra.length > 0 && !extra[0].isEmpty()) {
-            // Определить тип инфузии по предмету
+            // Determine infuse type from item
             infuseType = determineInfuseType(extra[0]);
         }
 
@@ -414,7 +416,7 @@ public class MekanismInfusingWorkbench implements IWorkbenchType {
 
     @Override
     public int getGridWidth() {
-        return 1; // Один слот для входного предмета
+        return 1; // One slot for input item
     }
 
     @Override
@@ -429,7 +431,7 @@ public class MekanismInfusingWorkbench implements IWorkbenchType {
 
     @Override
     public List<SlotDefinition> getExtraSlots() {
-        // Слот для типа инфузии (redstone, carbon, etc.)
+        // Slot for infuse type (redstone, carbon, etc.)
         return List.of(
             new SlotDefinition(50, 35, SlotDefinition.SlotType.CATALYST)
         );
@@ -447,7 +449,7 @@ public class MekanismInfusingWorkbench implements IWorkbenchType {
 }
 ```
 
-### CraftJSMekanism.java (главный класс)
+### CraftJSMekanism.java (main class)
 
 ```java
 package com.example.craftjs_mekanism;
@@ -466,10 +468,10 @@ public class CraftJSMekanism {
 
     private void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
-            // Регистрация всех типов верстаков
+            // Register all workbench types
             CraftJSAPI.registerWorkbench(new MekanismInfusingWorkbench());
 
-            // Можно добавить другие типы рецептов Mekanism:
+            // You can add other Mekanism recipe types:
             // CraftJSAPI.registerWorkbench(new MekanismCrushingWorkbench());
             // CraftJSAPI.registerWorkbench(new MekanismEnrichingWorkbench());
         });
@@ -479,54 +481,54 @@ public class CraftJSMekanism {
 
 ---
 
-## Дополнительные слоты
+## Extra Slots
 
 ### SlotDefinition
 
 ```java
 public record SlotDefinition(
-    int x,           // X координата слота в GUI
-    int y,           // Y координата слота в GUI
-    int maxStackSize, // Максимальный размер стака (по умолчанию 64)
-    SlotType type    // Тип слота
+    int x,           // Slot X coordinate in GUI
+    int y,           // Slot Y coordinate in GUI
+    int maxStackSize, // Maximum stack size (default 64)
+    SlotType type    // Slot type
 ) {
     public enum SlotType {
-        INPUT,    // Входной ингредиент
-        OUTPUT,   // Выход
-        FUEL,     // Топливо
-        CATALYST  // Катализатор (не расходуется)
+        INPUT,    // Input ingredient
+        OUTPUT,   // Output
+        FUEL,     // Fuel
+        CATALYST  // Catalyst (not consumed)
     }
 }
 ```
 
-### Пример использования
+### Usage Example
 
 ```java
 @Override
 public List<SlotDefinition> getExtraSlots() {
     return List.of(
-        // Слот топлива справа от сетки
+        // Fuel slot to the right of the grid
         new SlotDefinition(100, 50, 64, SlotDefinition.SlotType.FUEL),
-        // Слот катализатора снизу
+        // Catalyst slot below
         new SlotDefinition(50, 80, 1, SlotDefinition.SlotType.CATALYST)
     );
 }
 ```
 
-Дополнительные слоты доступны в `ExportContext.extraSlots()` в порядке их определения.
+Extra slots are available in `ExportContext.extraSlots()` in the order they were defined.
 
 ---
 
-## Советы
+## Tips
 
-1. **Проверяйте наличие CraftJS** перед регистрацией:
+1. **Check for CraftJS presence** before registration:
    ```java
    if (ModList.get().isLoaded("craftjs")) {
        CraftJSAPI.registerWorkbench(...);
    }
    ```
 
-2. **Используйте мягкие зависимости** в `neoforge.mods.toml`:
+2. **Use soft dependencies** in `neoforge.mods.toml`:
    ```toml
    [[dependencies.craftjs_mekanism]]
        modId = "craftjs"
@@ -534,13 +536,13 @@ public List<SlotDefinition> getExtraSlots() {
        versionRange = "[1.0.0,)"
    ```
 
-3. **Тестируйте генерируемый код** в KubeJS перед релизом.
+3. **Test generated code** in KubeJS before release.
 
-4. **Документируйте поддерживаемые типы рецептов** в README вашего аддона.
+4. **Document supported recipe types** in your addon's README.
 
 ---
 
-## Примеры аддонов
+## Example Addons
 
 - `craftjs-mekanism` — Mekanism recipes
 - `craftjs-create` — Create mod recipes
@@ -548,6 +550,6 @@ public List<SlotDefinition> getExtraSlots() {
 
 ---
 
-## Поддержка
+## Support
 
-Если у вас возникли вопросы по API, создайте issue в репозитории CraftJS.
+If you have questions about the API, create an issue in the CraftJS repository.

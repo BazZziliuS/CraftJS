@@ -1,29 +1,33 @@
 # CraftJS
 
-Инструментальный мод для Minecraft 1.21.1 (NeoForge), добавляющий верстаки-редакторы рецептов с возможностью экспорта в KubeJS код.
+A utility mod for Minecraft 1.21.1 (NeoForge) that adds recipe editor workbenches with KubeJS code export capability.
 
-## Возможности
+[Русская версия](README_RU.md)
 
-- **Визуальный редактор рецептов** — размещайте предметы в сетке 3x3 и получайте готовый KubeJS код
-- **Shaped и Shapeless рецепты** — переключение одной кнопкой
-- **Поддержка тегов** — Shift+клик на слот для переключения между конкретным предметом и тегом
-- **Отображение результата** — предмет из слота результата отображается над блоком для быстрой идентификации
-- **API для аддонов** — расширяемая система для добавления поддержки других типов рецептов
+## Features
 
-## Использование
+- **Visual Recipe Editor** — place items in a 3x3 grid and get ready-to-use KubeJS code
+- **Shaped and Shapeless Recipes** — switch with a single button
+- **Tag Support** — Shift+click on a slot to toggle between specific item and tag
+- **Recipe Override** — easily replace existing recipes with auto-generated ID
+- **Result Display** — result item is displayed above the block for quick identification
+- **Addon API** — extensible system for adding support for other recipe types
 
-> **Примечание:** Это административный блок, доступный только в креативном режиме или через команды.
+## Usage
 
-1. Возьмите **CraftJS Workbench** в креативном режиме (вкладка CraftJS) или командой `/give @s craftjs:craftjs_workbench`
-2. Разместите предметы в сетке крафта 3x3
-3. Положите результат в слот справа
-4. Выберите тип рецепта (Shaped/Shapeless)
-5. При необходимости используйте **Shift+Click** на слотах для переключения в режим тега
-6. Нажмите **Copy Recipe** — код скопируется в буфер обмена
+> **Note:** This is an admin block, available only in creative mode or via commands.
 
-## Пример сгенерированного кода
+1. Get **CraftJS Workbench** in creative mode (CraftJS tab) or with `/give @s craftjs:craftjs_workbench`
+2. Place items in the 3x3 crafting grid
+3. Put the result in the slot on the right
+4. Select recipe type (Shaped/Shapeless)
+5. Toggle **New/Override** to replace existing recipes
+6. Use **Shift+Click** on slots to switch to tag mode if needed
+7. Click **Copy** — the code will be copied to clipboard
 
-**Shaped рецепт:**
+## Generated Code Examples
+
+**Shaped recipe:**
 ```javascript
 ServerEvents.recipes(event => {
     event.shaped(
@@ -41,7 +45,7 @@ ServerEvents.recipes(event => {
 })
 ```
 
-**Shapeless рецепт:**
+**Shapeless recipe:**
 ```javascript
 ServerEvents.recipes(event => {
     event.shapeless(
@@ -54,7 +58,7 @@ ServerEvents.recipes(event => {
 })
 ```
 
-**С тегами:**
+**With tags:**
 ```javascript
 ServerEvents.recipes(event => {
     event.shaped(
@@ -71,26 +75,44 @@ ServerEvents.recipes(event => {
 })
 ```
 
-## Требования
+**Override existing recipe:**
+```javascript
+ServerEvents.recipes(event => {
+    event.shaped(
+        Item.of('minecraft:diamond_pickaxe'),
+        [
+            'DDD',
+            ' S ',
+            ' S '
+        ],
+        {
+            D: 'minecraft:diamond',
+            S: 'minecraft:stick'
+        }
+    ).id('minecraft:diamond_pickaxe')
+})
+```
+
+## Requirements
 
 - Minecraft 1.21.1
 - NeoForge 21.1.x
-- (Опционально) KubeJS для использования сгенерированных рецептов
+- (Optional) KubeJS for using generated recipes
 
-## Установка
+## Installation
 
-1. Установите NeoForge для Minecraft 1.21.1
-2. Поместите JAR файл мода в папку `mods`
-3. Запустите игру
+1. Install NeoForge for Minecraft 1.21.1
+2. Place the mod JAR file in the `mods` folder
+3. Launch the game
 
-## Разработка аддонов
+## Addon Development
 
-См. [ADDON_DEVELOPMENT.md](docs/ADDON_DEVELOPMENT.md) для подробной документации по созданию аддонов.
+See [ADDON_DEVELOPMENT.md](docs/ADDON_DEVELOPMENT.md) for detailed documentation on creating addons.
 
-## Лицензия
+## License
 
 All Rights Reserved
 
-## Автор
+## Author
 
 BazZziliuS
